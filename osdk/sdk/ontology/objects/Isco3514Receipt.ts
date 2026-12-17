@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SiteBasisRecord } from './SiteBasisRecord.js';
+import type { Isco3514SchemeEntry } from './Isco3514SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PhysicsMeasurement {
+export namespace Isco3514Receipt {
   export type PropertyKeys =
-    | 'botIdentifier'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'measuredValue'
-    | 'measurementTimestamp'
-    | 'measurementType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'withinTolerance';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly siteBasisRecord: $SingleLinkAccessor<SiteBasisRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3514SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BotIdentifier'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly botIdentifier: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace PhysicsMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace PhysicsMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly measurementTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly measurementType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace PhysicsMeasurement {
     /**
      *   property status: active
      *
-     *   display name: 'WithinTolerance'
+     *   display name: 'VerifiedAt'
      */
-    readonly withinTolerance: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PhysicsMeasurement, PhysicsMeasurement.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3514Receipt, Isco3514Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsMeasurement.Props = keyof PhysicsMeasurement.Props,
-  > = $Osdk.Instance<PhysicsMeasurement, OPTIONS, K>;
+    K extends keyof Isco3514Receipt.Props = keyof Isco3514Receipt.Props,
+  > = $Osdk.Instance<Isco3514Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PhysicsMeasurement.Props = keyof PhysicsMeasurement.Props,
+    K extends keyof Isco3514Receipt.Props = keyof Isco3514Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PhysicsMeasurement extends $ObjectTypeDefinition {
+export interface Isco3514Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PhysicsMeasurement';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3514Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PhysicsMeasurement.ObjectSet;
-    props: PhysicsMeasurement.Props;
-    linksType: PhysicsMeasurement.Links;
-    strictProps: PhysicsMeasurement.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PhysicsMeasurement';
-    description: 'A measurement record produced by the physai_measure.py script for physical-AI bot process-physics validation.';
-    displayName: 'Physics Measurement';
+    objectSet: Isco3514Receipt.ObjectSet;
+    props: Isco3514Receipt.Props;
+    linksType: Isco3514Receipt.Links;
+    strictProps: Isco3514Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3514Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3514.';
+    displayName: 'ISCO-3514 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      siteBasisRecord: $ObjectMetadata.Link<SiteBasisRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3514SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BotIdentifier'
+       *   display name: 'CanonicalTargetId'
        */
-      botIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementTimestamp'
+       *   display name: 'ReceiptId'
        */
-      measurementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementType'
+       *   display name: 'RepositoryAnchorId'
        */
-      measurementType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface PhysicsMeasurement extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WithinTolerance'
+       *   display name: 'VerifiedAt'
        */
-      withinTolerance: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PhysicsMeasurement';
+    rid: 'ri.Isco3514Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PhysicsMeasurement = {
+export const Isco3514Receipt = {
   type: 'object',
-  apiName: 'PhysicsMeasurement',
+  apiName: 'Isco3514Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PhysicsMeasurement',
+    rid: 'ri.Isco3514Receipt',
   },
-} satisfies PhysicsMeasurement & { internalDoNotUseMetadata: { rid: string } } as PhysicsMeasurement;
+} satisfies Isco3514Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3514Receipt;
